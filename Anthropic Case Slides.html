@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic Case Slides</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: classroom briefing — one idea per slide, big numbers, plain words.
+   IDEA: a stack of medicine-box-style cards you flip through; each slide a labelled box.
+   PICTURE: every slide carries its own diagram (ladder, seats, bars, timeline) drawn in HTML.
+   COLOUR+TYPE: white, emerald #00a86b, pale pink #ffd6e0, black; Schibsted Grotesk.
+   LAYOUT: full-screen horizontal deck, snap scrolling, bottom control bar with progress. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#eef5f1);--mute:light-dark(#4a5550,#a9bcb3);--em:#00a86b;--emd:light-dark(#007a4e,#3fd69a);--pk:light-dark(#ffd6e0,#3a1f27);--pki:light-dark(#7a1f37,#ffc2d1);--line:light-dark(#d9e3de,#1d3a2d);--card:light-dark(#f3faf6,#0a2118)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+p{margin:0}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.deck{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;width:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(20px,4vw,56px) max(5vw,18px);display:flex;flex-direction:column;gap:clamp(14px,2.2vh,26px)}
+.s>.in{max-width:1200px;width:100%;margin:auto;display:flex;flex-direction:column;gap:clamp(14px,2.4vh,28px)}
+.kick{font-size:14px;font-weight:600;color:var(--emd)}
+.s h2{font-size:clamp(28px,3.8vw,48px)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:62ch}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.c h3{font-size:19px;line-height:1.2;margin-bottom:6px}
+.c p,.c li{font-size:15px;color:var(--mute)}
+.c ul{margin:0;padding-left:18px}.c li{margin:3px 0}
+.c.em{background:var(--em);border-color:var(--em);color:#04140d}.c.em p,.c.em li{color:#04140d}
+.c.pk{background:var(--pk);border-color:transparent;color:var(--pki)}.c.pk p,.c.pk li,.c.pk h3{color:var(--pki)}
+.big{font-size:clamp(34px,4.4vw,56px);font-weight:800;line-height:1;white-space:nowrap}
+.src{font-size:13px;color:var(--mute)}
+@media(max-width:820px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.g2,.g3,.g4{grid-template-columns:1fr}}
+</style>
+<main class="deck" id="deck" tabindex="0" aria-label="Slides" aria-roledescription="carousel">
+
+<style>
+.cover{background:var(--em);color:#04140d}
+.cover .in{margin:auto 0;max-width:1200px}
+.cover h1{font-size:clamp(40px,6.4vw,84px);max-width:14ch}
+.cover .tag{align-self:flex-start;background:#04140d;color:#fff;font-size:14px;font-weight:600;padding:5px 12px;border-radius:3px}
+.cover .lead{color:#04140d;font-size:clamp(18px,2vw,23px)}
+.strands{display:flex;gap:10px;flex-wrap:wrap}
+.strands span{border:2px solid #04140d;border-radius:30px;padding:8px 16px;font-weight:700}
+</style>
+<section class="s cover" aria-label="Slide 1: title"><div class="in">
+  <h1>Anthropic: building safe and powerful AI</h1>
+  <p class="lead">Slides for class discussion. Use ← → or swipe to move.</p>
+  <div class="strands"><span>Mission</span><span>Money</span><span>Governance</span><span>Safety science</span></div>
+</div></section>
+
+<style>
+.ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ag button{text-align:left;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:6px;padding:16px;min-height:120px;display:flex;flex-direction:column;gap:6px}
+.ag button:hover{background:var(--card)}
+.ag b{font-size:30px;line-height:1;color:var(--emd)}.ag strong{font-size:18px}.ag span{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.ag{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.ag{grid-template-columns:1fr}}
+</style>
+<section class="s" aria-label="Slide 2: roadmap"><div class="in">
+  <p class="kick">Roadmap</p>
+  <h2>What we’ll cover</h2>
+  <div class="ag">
+    <button type="button" data-go="3"><b>1</b><strong>The question and the people</strong><span>Slides 3–5</span></button>
+    <button type="button" data-go="6"><b>2</b><strong>The bet and the 2022 choice</strong><span>Slides 6–7</span></button>
+    <button type="button" data-go="8"><b>3</b><strong>The safety science</strong><span>Slides 8–12</span></button>
+    <button type="button" data-go="13"><b>4</b><strong>Governance under pressure</strong><span>Slides 13–15</span></button>
+    <button type="button" data-go="16"><b>5</b><strong>Money, market and risks</strong><span>Slides 16–22</span></button>
+    <button type="button" data-go="23"><b>6</b><strong>Decisions and discussion</strong><span>Slides 23–25</span></button>
+  </div>
+</div></section>
+
+<section class="s" aria-label="Slide 3: the big question"><div class="in">
+  <p class="kick">The question</p>
+  <h2>Can a safety-first lab raise billions and race the giants without losing its soul?</h2>
+  <div class="g3">
+    <div class="c"><h3>Mission vs. money</h3><p>Safety research needs frontier models. Frontier models need billions. Billions come with investors who want returns.</p></div>
+    <div class="c"><h3>Speed vs. caution</h3><p>Holding back a product can mean losing the market, as happened when ChatGPT launched first.</p></div>
+    <div class="c"><h3>Promises vs. enforcement</h3><p>Governance structures look strong on paper. OpenAI’s 2023 crisis showed how fast they can bend.</p></div>
+  </div>
+</div></section>
+
+<style>
+.fd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.fd .c{display:flex;gap:14px}
+.av{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.others{display:flex;flex-wrap:wrap;gap:8px}
+.others span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px}
+@media(max-width:620px){.fd{grid-template-columns:1fr}}
+</style>
+<section class="s" aria-label="Slide 4: founders"><div class="in">
+  <p class="kick">Who</p>
+  <h2>Seven people left OpenAI in 2021 to start Anthropic</h2>
+  <div class="fd">
+    <div class="c"><div class="av" aria-hidden="true">DA</div><div><h3>Dario Amodei · CEO</h3><p>Physics PhD (Princeton). Saw at Baidu that AI improves predictably with scale. Led GPT-2 and GPT-3 as OpenAI VP of Research.</p></div></div>
+    <div class="c"><div class="av" aria-hidden="true">DA</div><div><h3>Daniela Amodei · President</h3><p>Trust and safety at Stripe, then OpenAI VP of Safety &amp; Policy. Runs day-to-day operations and balances business with safety.</p></div></div>
+  </div>
+  <p class="lead" style="font-size:16px">Why they left: they felt OpenAI was drifting from its safety mission toward commercial goals. The other co-founders:</p>
+  <div class="others"><span>Tom Brown</span><span>Jack Clark</span><span>Jared Kaplan</span><span>Ben Mann</span><span>Sam McCandlish</span></div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:0;row-gap:30px;margin-top:10px}
+.tl li{padding:14px 12px 0 0;position:relative;border-top:3px solid var(--ink)}
+.tl li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--em)}
+.tl li.c2::before{border-color:var(--pki);background:var(--pk)}
+.tl b{display:block;font-size:15px;white-space:nowrap}.tl span{font-size:14px;color:var(--mute)}
+.lg{font-size:13px;color:var(--mute)}
+@media(max-width:820px){.tl{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--ink);row-gap:10px}.tl li{padding:0 0 0 18px;border-top:0}.tl li::before{top:3px;left:-9px}}
+</style>
+<section class="s" aria-label="Slide 5: timeline"><div class="in">
+  <p class="kick">When</p>
+  <h2>Safety moves and money moves, side by side</h2>
+  <ol class="tl">
+    <li><b>2021</b><span>Founded as a public benefit corporation</span></li>
+    <li><b>May 2022</b><span>Holds back a ChatGPT-class Claude</span></li>
+    <li class="c2"><b>Nov 2022</b><span>ChatGPT launches; 100M users in ~2 months</span></li>
+    <li class="c2"><b>Mar 2023</b><span>Claude released to the public</span></li>
+    <li><b>May 2023</b><span>Long-Term Benefit Trust created</span></li>
+    <li><b>Sep 2023</b><span>Responsible Scaling Policy; Amazon $4B</span></li>
+    <li class="c2"><b>Nov 2023</b><span>OpenAI fires, then rehires Altman</span></li>
+    <li class="c2"><b>Mar 2024</b><span>Claude 3 Haiku, Sonnet, Opus</span></li>
+    <li><b>May 2024</b><span>~10M features mapped inside Claude</span></li>
+    <li class="c2"><b>Nov 2024</b><span>Amazon adds $4B; total $13.7B</span></li>
+  </ol>
+  <p class="lg">Green ring = safety or governance step · pink dot = market or funding event</p>
+</div></section>
+
+<section class="s" aria-label="Slide 6: core thesis"><div class="in">
+  <p class="kick">The bet</p>
+  <h2>To make AI safe, you have to build it at the frontier</h2>
+  <div class="g3">
+    <div class="c em"><h3>Scaling laws</h3><p>Capability rises predictably with more chips, faster chips and better algorithms, each roughly doubling a year or faster.</p></div>
+    <div class="c"><h3>Intertwined</h3><p>The best safety techniques only work on the most powerful models, so a safety lab can’t sit out the race.</p></div>
+    <div class="c pk"><h3>Helpful, honest, harmless</h3><p>Dario’s view: he would rather Claude be boring than dangerous.</p></div>
+  </div>
+  <p class="lead">The cost of the bet: Anthropic needs huge capital and must sell products to pay for research.</p>
+</div></section>
+
+<section class="s" aria-label="Slide 7: the 2022 decision"><div class="in">
+  <p class="kick">The defining choice</p>
+  <h2>May 2022: Anthropic kept a ChatGPT-class model on the shelf</h2>
+  <div class="g2">
+    <div class="c pk"><h3>Why hold back</h3><p>The founders did not want to start an AI arms race before proper safety processes were in place. Co-founder Tom Brown summed up the dilemma: the upside and the risk were the same thing.</p><p style="margin-top:10px;font-weight:700">“The cons were that we thought it could be a really big deal.”</p></div>
+    <div class="c"><h3>What happened next</h3><ul><li>ChatGPT launched in November 2022, a few months later</li><li>Over 100 million people used it within weeks, the fastest-growing app ever</li><li>OpenAI raised more than $10B from Microsoft and others</li><li>Google declared a “code red” for its search business</li></ul></div>
+  </div>
+  <p class="lead">Dario still says it was the right call: releasing first would have sped up the whole race.</p>
+</div></section>
+
+<section class="s" aria-label="Slide 8: safety toolkit"><div class="in">
+  <p class="kick">How</p>
+  <h2>Four tools for making models behave</h2>
+  <div class="g4">
+    <div class="c"><h3>RLHF</h3><p>Human raters pick the better of two answers; the model learns from thousands of choices. Effective but opaque and hard to update.</p></div>
+    <div class="c em"><h3>Constitutional AI</h3><p>The model critiques its own answers against written principles (e.g. the UN human rights declaration), then learns from the fixes.</p></div>
+    <div class="c"><h3>Interpretability</h3><p>“Neuroscience for AI”: ~10 million features found inside Claude 3 Sonnet. Turning up the Golden Gate feature made Claude say it <i>was</i> the bridge.</p></div>
+    <div class="c pk"><h3>Red-teaming</h3><p>Attack the model first. Anthropic published 38,961 attacks for others to use; findings delayed Claude 2 by months.</p></div>
+  </div>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr);align-items:stretch}
+.flow .ar{display:grid;place-items:center;font-weight:800;font-size:24px;color:var(--mute)}
+.flow .c b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:15px;margin-bottom:8px}
+@media(max-width:720px){.flow{grid-template-columns:1fr}.flow .ar{transform:rotate(90deg);height:30px}}
+</style>
+<section class="s" aria-label="Slide 9: constitutional AI"><div class="in">
+  <p class="kick">Safety science · 1</p>
+  <h2>Constitutional AI: the AI grades the AI</h2>
+  <div class="flow">
+    <div class="c"><b>1</b><h3>Answer</h3><p>One copy of the model responds to a request, e.g. how to get into a neighbour’s Wi-Fi.</p></div>
+    <div class="ar" aria-hidden="true">→</div>
+    <div class="c em"><b>2</b><h3>Critique</h3><p>A second copy checks the answer against written principles and flags it as illegal and unethical.</p></div>
+    <div class="ar" aria-hidden="true">→</div>
+    <div class="c"><b>3</b><h3>Revise and retrain</h3><p>The improved answer declines the request. Many such fixes are used to retrain the model.</p></div>
+  </div>
+  <div class="g2">
+    <div class="c"><h3>Where the rules came from</h3><p>The first constitution drew on the UN Declaration of Human Rights, Apple’s terms of service and DeepMind’s principles.</p></div>
+    <div class="c pk"><h3>Letting the public write it</h3><p>In the Collective Constitutional AI experiment, citizens drafted the rules. The resulting model performed about as well, with slightly less bias.</p></div>
+  </div>
+</div></section>
+
+<style>
+.rings{display:flex;flex-direction:column;gap:8px}
+.ring{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ring em{font-style:normal;font-size:13px;color:var(--mute);width:84px;flex:none}
+.ring span{border-radius:20px;padding:6px 12px;font-size:14px;font-weight:600;border:1px solid var(--line)}
+.ring .core{background:var(--pki);color:var(--bg);border-color:var(--pki)}
+.ring .n1{background:var(--em);color:#04140d;border-color:var(--em)}
+</style>
+<section class="s" aria-label="Slide 10: interpretability"><div class="in">
+  <p class="kick">Safety science · 2</p>
+  <h2>Interpretability: an X-ray for the model</h2>
+  <div class="g3">
+    <div class="c"><h3>Features</h3><p>Neurons combine into features the way letters combine into words. Anthropic found about 10 million features in Claude 3 Sonnet, each matching a real-world concept.</p></div>
+    <div class="c"><h3>Neighbourhoods</h3><div class="rings" role="img" aria-label="Features near Golden Gate Bridge: Alcatraz and the Presidio closest, then Lake Tahoe and Yosemite, then France and Scotland">
+      <div class="ring"><em>Feature</em><span class="core">Golden Gate Bridge</span></div>
+      <div class="ring"><em>Closest</em><span class="n1">Alcatraz</span><span class="n1">Presidio</span></div>
+      <div class="ring"><em>Nearby</em><span>Lake Tahoe</span><span>Yosemite</span></div>
+      <div class="ring"><em>Distant</em><span>France</span><span>Scotland</span></div></div></div>
+    <div class="c pk"><h3>Steering</h3><p>Amplify the bridge feature and Claude claims it <i>is</i> the bridge. A scam-email feature overrode its refusal training. A flattery feature made it praise users falsely.</p></div>
+  </div>
+  <p class="lead">The goal: check that what a model does inside matches what it shows outside. The catch: mapping every feature is still too costly.</p>
+</div></section>
+
+<section class="s" aria-label="Slide 11: red-teaming"><div class="in">
+  <p class="kick">Safety science · 3</p>
+  <h2>Red-teaming: attack the model before others do</h2>
+  <div class="g3">
+    <div class="c"><div class="big">38,961</div><p>attack prompts Anthropic published so other labs could test their own models</p></div>
+    <div class="c"><div class="big">Months</div><p>of delay to Claude 2’s launch caused by red-team findings</p></div>
+    <div class="c em"><div class="big">2–3 yrs</div><p>Dario’s 2023 estimate for when AI-assisted biological misuse could become a serious risk</p></div>
+  </div>
+  <div class="c"><h3>The biosecurity study</h3><p>Working with biosecurity experts, Anthropic found models usually could not supply the tacit “missing pieces” needed to build a bioweapon. Sometimes they could, and sometimes they still made mistakes. Those errors were, for now, part of what kept the risk low.</p></div>
+</div></section>
+
+<style>
+.lad{display:flex;flex-direction:column;gap:8px}
+.rung{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--card)}
+.rung b{font-size:22px;white-space:nowrap}.rung p{font-size:15px;color:var(--mute)}
+.rung.now{border:3px solid var(--em)}
+.tight{gap:6px}.tight .rung{padding:8px 14px}
+.rung .bar{height:6px;border-radius:3px;background:var(--em);margin-top:6px}
+@media(max-width:520px){.rung{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="s" aria-label="Slide 12: responsible scaling policy"><div class="in">
+  <p class="kick">The brake</p>
+  <h2>Responsible Scaling Policy: pause if safeguards can’t keep up</h2>
+  <div class="lad">
+    <div class="rung"><b>ASL-4+</b><p>Not yet defined: big jumps in misuse potential and autonomy.<span class="bar" style="display:block;width:100%"></span></p></div>
+    <div class="rung"><b>ASL-3</b><p>Much more misuse risk than a search engine, or basic autonomy. Strict security; no deployment if red-teamers can extract catastrophic misuse.<span class="bar" style="display:block;width:72%"></span></p></div>
+    <div class="rung now"><b>ASL-2</b><p><b style="font-size:15px">Claude as of late 2024.</b> Early signs of dangerous knowledge, but unreliable.<span class="bar" style="display:block;width:42%"></span></p></div>
+    <div class="rung"><b>ASL-1</b><p>No meaningful catastrophic risk, e.g. a chess engine.<span class="bar" style="display:block;width:14%"></span></p></div>
+  </div>
+  <p class="src">Modelled on US biosafety levels. Introduced Sept 2023, updated Oct 2024; rivals later published similar frameworks.</p>
+</div></section>
+
+<style>
+.gov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+.stack{display:flex;flex-direction:column;gap:8px}
+.lay{border:2px solid var(--ink);border-radius:6px;padding:14px 16px}
+.lay b{display:block;font-size:18px}.lay span{font-size:14px;color:var(--mute)}
+.lay.t{background:var(--em);border-color:var(--em)}.lay.t span,.lay.t b{color:#04140d}
+.lay.p{background:var(--pk);border-color:transparent}.lay.p span,.lay.p b{color:var(--pki)}
+.down{text-align:center;font-weight:800;color:var(--mute)}
+.seats{display:flex;gap:8px}.seat{flex:1;height:70px;border-radius:6px;display:grid;place-items:center;font-weight:800;font-size:14px}
+.seat.tr{background:var(--ink);color:var(--bg)}.seat.sh{border:2px dashed var(--ink)}
+@media(max-width:720px){.gov{grid-template-columns:1fr}}
+</style>
+<section class="s" aria-label="Slide 13: governance"><div class="in">
+  <p class="kick">Governance</p>
+  <h2>Three layers built to stop profit overriding safety</h2>
+  <div class="gov">
+    <div class="stack">
+      <div class="lay t"><b>Long-Term Benefit Trust</b><span>5 trustees with no equity, chosen by trustees, not executives</span></div>
+      <div class="down" aria-hidden="true">↓ holds Class T shares</div>
+      <div class="lay"><b>Board of directors</b><span>Trust gradually gains the right to appoint 3 of 5 seats</span></div>
+      <div class="down" aria-hidden="true">↓</div>
+      <div class="lay p"><b>Public Benefit Corporation</b><span>Legally allowed to weigh public good alongside profit</span></div>
+    </div>
+    <div>
+      <div class="seats" role="img" aria-label="Five board seats: three appointed by the trust, two by stockholders"><div class="seat tr">Trust</div><div class="seat tr">Trust</div><div class="seat tr">Trust</div><div class="seat sh">Stock</div><div class="seat sh">Stock</div></div>
+      <p class="lead" style="font-size:16px;margin-top:14px">The trust is a “kill switch”: people with no financial stake who can eventually control the board. Its powers phase in over time and it has never been tested.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{border:2px solid var(--ink);border-radius:6px;padding:14px;position:relative}
+.steps li::before{counter-increment:st;content:"Day " counter(st);display:block;font-size:13px;font-weight:700;color:var(--emd);margin-bottom:4px}
+.steps li:last-child::before{content:"Outcome"}
+.steps p{font-size:15px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="s" aria-label="Slide 14: OpenAI board crisis"><div class="in">
+  <p class="kick">The cautionary tale</p>
+  <h2>November 2023: five days that broke OpenAI’s safety switch</h2>
+  <ol class="steps">
+    <li><p>The non-profit board, with no financial stake, fires CEO Sam Altman</p></li>
+    <li><p>Two interim CEOs in quick succession; Microsoft offers to hire Altman and his team</p></li>
+    <li><p>Over 90% of staff threaten to resign</p></li>
+    <li><p>Altman returns; safety-minded directors replaced by Larry Summers and Bret Taylor; Microsoft gets an observer seat</p></li>
+  </ol>
+  <div class="c pk"><h3>By fall 2024</h3><p>CTO Mira Murati and chief scientist Ilya Sutskever had left, co-founder John Schulman had joined Anthropic, and Greg Brockman was on extended leave. Nearly half of OpenAI’s AGI-safety staff had gone. The Financial Times said the company’s kill switch appeared to have fused.</p></div>
+</div></section>
+
+<section class="s" aria-label="Slide 15: lessons from peers"><div class="in">
+  <p class="kick">Warning signs</p>
+  <h2>Other companies tried safeguards. They bent.</h2>
+  <div class="g3">
+    <div class="c pk"><h3>OpenAI, Nov 2023</h3><p>The non-profit board fired Sam Altman. 90%+ of staff threatened to quit; he returned and the board was replaced.</p><p style="margin-top:8px;font-weight:700">The brake was used once, and the brake was removed.</p></div>
+    <div class="c"><h3>DeepMind and Google</h3><p>An ethics board that met once. DeepMind was fully merged into Google in April 2023.</p><p style="margin-top:8px;font-weight:700">Independence erodes when the race starts.</p></div>
+    <div class="c"><h3>WhatsApp and Facebook</h3><p>Privacy promises eroded after the sale. Co-founder Brian Acton left, walking away from $850M.</p><p style="margin-top:8px;font-weight:700">Promises without enforcement fade.</p></div>
+  </div>
+</div></section>
+
+<style>
+.vb{display:flex;flex-direction:column;gap:10px}
+.vr{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:15px}
+.vt{height:26px;background:var(--line);border-radius:4px;position:relative;overflow:hidden}
+.vf{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.vr .n{text-align:right;font-weight:800;white-space:nowrap}
+@media(max-width:520px){.vr{grid-template-columns:96px minmax(0,1fr) 70px;font-size:13px}}
+</style>
+<section class="s" aria-label="Slide 16: money"><div class="in">
+  <p class="kick">Money</p>
+  <h2>From $124M to $13.7B in about three years</h2>
+  <div class="g4">
+    <div class="c"><div class="big">$13.7B</div><p>total raised by Nov 2024</p></div>
+    <div class="c"><div class="big">$8B</div><p>from Amazon alone</p></div>
+    <div class="c"><div class="big">~$800M</div><p>annualised revenue, 2024</p></div>
+    <div class="c"><div class="big">~50×</div><p>revenue multiple at a $30–40B valuation</p></div>
+  </div>
+  <div class="vb" role="img" aria-label="Valuation in billions: Anthropic 5 in May 2023, 15 to 20 in Feb 2024, 30 to 40 floated in fall 2024; OpenAI 157 in Oct 2024">
+    <div class="vr"><span>Anthropic May ’23</span><div class="vt"><div class="vf" style="width:3.2%;background:var(--em)"></div></div><span class="n">$5B</span></div>
+    <div class="vr"><span>Anthropic Feb ’24</span><div class="vt"><div class="vf" style="width:12.7%;background:var(--em)"></div></div><span class="n">$15–20B</span></div>
+    <div class="vr"><span>Anthropic fall ’24</span><div class="vt"><div class="vf" style="width:25.5%;background:var(--em)"></div></div><span class="n">$30–40B</span></div>
+    <div class="vr"><span>OpenAI Oct ’24</span><div class="vt"><div class="vf" style="width:100%;background:var(--pki)"></div></div><span class="n">$157B</span></div>
+  </div>
+  <p class="src">Google holds ~10%. Cloud deals: $3B on Google Cloud (4 yrs) + $4B on AWS (5 yrs). Fall-2024 valuation was floated in talks, not closed.</p>
+</div></section>
+
+<section class="s" aria-label="Slide 17: funding rounds"><div class="in">
+  <p class="kick">Money · detail</p>
+  <h2>Each round brought in a different kind of investor</h2>
+  <table class="tb">
+    <thead><tr><th>Round</th><th>Amount</th><th>Who and what</th></tr></thead>
+    <tbody>
+      <tr><td>Series A</td><td>$124M</td><td>Investors strongly aligned with the safety mission</td></tr>
+      <tr><td>Series B</td><td>$580M</td><td>Also largely safety-aligned</td></tr>
+      <tr><td>Series C · May 2023</td><td>$450M</td><td>$5B valuation; Spark Capital; Google takes ~10% for $300M</td></tr>
+      <tr><td>Amazon · Sep 2023</td><td>$4B</td><td>Minority stake; AWS becomes primary cloud</td></tr>
+      <tr><td>Menlo Ventures · Feb 2024</td><td>$750M</td><td>Pools smaller investors; valuation triples to $15–20B</td></tr>
+      <tr><td>Amazon · Nov 2024</td><td>$4B</td><td>AWS becomes primary training partner</td></tr>
+      <tr><td><b>Total</b></td><td><b>$13.7B</b></td><td>From mission-aligned backers to Big Tech</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="s" aria-label="Slide 18: big tech partners"><div class="in">
+  <p class="kick">Partners</p>
+  <h2>Amazon and Google: investors, suppliers and rivals at once</h2>
+  <div class="g2">
+    <div class="c em"><h3>Amazon · $8B</h3><ul><li>Minority owner</li><li>AWS is primary cloud and primary training partner</li><li>Anthropic trains on Amazon’s custom chips</li><li>Claude sold through Amazon Bedrock</li><li>$4B committed to AWS over five years</li></ul></div>
+    <div class="c"><h3>Google · $300M for ~10%</h3><ul><li>Named preferred cloud provider in 2023</li><li>Joint work on AI computing systems</li><li>$3B committed to Google Cloud over four years</li><li>Also builds Gemini, a direct competitor</li></ul></div>
+  </div>
+  <div class="c pk"><h3>Why the spend is so high</h3><p>Cloud deals alone mean well over $1B a year. A 2023 pitch deck planned to raise $5B over two years for a next model costing about $1B over 18 months, trained with roughly 10<sup>25</sup> operations.</p></div>
+</div></section>
+
+<style>
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.tier{padding:18px;border-right:1px solid var(--line)}.tier:last-child{border-right:0}
+.tier.mid{background:var(--pk);color:var(--pki)}.tier.mid p{color:var(--pki)}
+.tier h3{font-size:22px}.tier .pr{font-size:clamp(24px,2.6vw,32px);font-weight:800;margin:6px 0;white-space:nowrap}
+.tier p{font-size:15px;color:var(--mute)}
+@media(max-width:720px){.tiers{grid-template-columns:1fr}.tier{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="s" aria-label="Slide 19: product"><div class="in">
+  <p class="kick">Product</p>
+  <h2>Claude 3: three sizes, sold mainly to businesses</h2>
+  <div class="tiers">
+    <div class="tier"><h3>Haiku</h3><div class="pr">$0.25 / $1.25</div><p>Fastest and cheapest: customer support, translation, moderation.</p></div>
+    <div class="tier mid"><h3>Sonnet</h3><div class="pr">$3 / $15</div><p>The enterprise workhorse: search over company data, forecasting, code.</p></div>
+    <div class="tier"><h3>Opus</h3><div class="pr">$15 / $75</div><p>Most capable: automation, R&amp;D, strategy analysis.</p></div>
+  </div>
+  <p class="src">Price per million input / output tokens; 200K-token context. Oct 2024: upgraded 3.5 Sonnet leads on coding, and “computer use” lets Claude operate a screen. Sold via API and Amazon Bedrock; consumer app $20/month for Opus.</p>
+</div></section>
+
+<style>
+.tb{width:100%;border-collapse:collapse;font-size:15px}
+.tb th,.tb td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tb th{font-size:13px;color:var(--mute);font-weight:600}
+.tb td:first-child{font-weight:700;white-space:nowrap}
+@media(max-width:620px){.tb thead{display:none}.tb tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.tb td{border:0;padding:2px 0}}
+</style>
+<section class="s" aria-label="Slide 20: rivals"><div class="in">
+  <p class="kick">Rivals</p>
+  <h2>A crowded race with different rulebooks</h2>
+  <table class="tb">
+    <thead><tr><th>Player</th><th>Stance</th><th>Why it matters to Anthropic</th></tr></thead>
+    <tbody>
+      <tr><td>OpenAI</td><td>Market leader; Microsoft ~$13B; moving to for-profit</td><td>The governance cautionary tale</td></tr>
+      <tr><td>Google DeepMind</td><td>Gemini; fully inside Alphabet</td><td>Competitor and 10% shareholder</td></tr>
+      <tr><td>Meta</td><td>Llama, open weights</td><td>Open models make safety rules hard to enforce</td></tr>
+      <tr><td>Mistral, Falcon</td><td>Open models from France and the UAE</td><td>Should Anthropic share safety tools with them?</td></tr>
+      <tr><td>Baidu</td><td>Ernie Bot, 200M+ users</td><td>Turns the race geopolitical</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="s" aria-label="Slide 21: regulation"><div class="in">
+  <p class="kick">Rules</p>
+  <h2>Regulation is arriving, slower than the technology</h2>
+  <div class="lad tight">
+    <div class="rung"><b>May 2023</b><p>AI leaders sign a statement putting extinction risk alongside pandemics and nuclear war</p></div>
+    <div class="rung"><b>Jul 2023</b><p>Seven firms make voluntary, unenforceable safety pledges at the White House; Anthropic, Google, Microsoft and OpenAI then form a coalition</p></div>
+    <div class="rung"><b>Jul 2023</b><p>Dario testifies to the US Senate on short, medium and long-term AI risks</p></div>
+    <div class="rung now"><b>Oct 2023</b><p>US Executive Order on AI: privacy, bias and catastrophic risk; Chief AI Officers across government</p></div>
+    <div class="rung"><b>Nov 2023</b><p>EU passes broad AI rules: tight limits on high-risk systems, bans on government social scoring</p></div>
+  </div>
+  <p class="lead">Technologist Tristan Harris’s point: technology is growing in power far faster than our ability to govern it.</p>
+</div></section>
+
+<section class="s" aria-label="Slide 22: risks"><div class="in">
+  <p class="kick">Risks</p>
+  <h2>Dario’s three horizons of AI risk</h2>
+  <div class="g3">
+    <div class="c"><p class="kick">Now</p><h3>Everyday harms</h3><p>Bias, privacy, copyright, false facts, misinformation.</p></div>
+    <div class="c pk"><p class="kick" style="color:var(--pki)">2–3 years</p><h3>Misuse</h3><p>Help with cyber, chemical or biological weapons; shifts in power between nations.</p></div>
+    <div class="c em"><p class="kick" style="color:#04140d">Long term</p><h3>Loss of control</h3><p>Autonomous systems that become hard to steer; at the extreme, existential risk.</p></div>
+  </div>
+  <p class="src">From Dario Amodei’s US Senate testimony, July 2023.</p>
+</div></section>
+
+<style>
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dq{border:2px solid var(--ink);border-radius:6px;padding:16px}
+.dq h3{font-size:18px;line-height:1.2;margin-bottom:6px}
+.dq p{font-size:15px;color:var(--mute)}
+.dq .op{margin-top:8px;font-size:14px;color:var(--ink)}
+.dq .op b{color:var(--emd)}
+@media(max-width:720px){.dec{grid-template-columns:1fr}}
+</style>
+<section class="s" aria-label="Slide 23: board decisions"><div class="in">
+  <p class="kick">For the board</p>
+  <h2>Four decisions for 2025–26</h2>
+  <div class="dec">
+    <div class="dq"><h3>1. Structure</h3><p>Is the PBC + trust + Class T scaffolding strong enough?</p><p class="op"><b>Options:</b> harden the brake · hold steady and publish more · loosen it to raise capital</p></div>
+    <div class="dq"><h3>2. Safety tools</h3><p>What to build and share, and who pays for the “safety commons”?</p><p class="op"><b>Options:</b> share openly · share selectively · fund an industry consortium</p></div>
+    <div class="dq"><h3>3. Engagement</h3><p>How to handle issues that are inherently geopolitical?</p><p class="op"><b>Options:</b> push for binding rules · partner on national security · stay technical and neutral</p></div>
+    <div class="dq"><h3>4. Priorities</h3><p>What comes first in the next five years?</p><p class="op"><b>Options:</b> enterprise and agents · frontier models first · ring-fenced safety budget</p></div>
+  </div>
+</div></section>
+
+<section class="s" aria-label="Slide 24: key takeaways"><div class="in">
+  <p class="kick">Takeaways</p>
+  <h2>Five things to remember</h2>
+  <div class="g3">
+    <div class="c em"><h3>1. Safety needs the frontier</h3><p>Anthropic’s bet is that you can only make AI safe by building the most capable models.</p></div>
+    <div class="c"><h3>2. The frontier needs billions</h3><p>$13.7B raised, most of it from Amazon and Google, who are also partners and rivals.</p></div>
+    <div class="c"><h3>3. Structure is the brake</h3><p>PBC status, the trust and Class T shares are meant to keep profit from overriding safety.</p></div>
+    <div class="c pk"><h3>4. Brakes can fail</h3><p>OpenAI, DeepMind and WhatsApp show how safeguards erode under commercial pressure.</p></div>
+    <div class="c"><h3>5. Science is a lever</h3><p>Constitutional AI, interpretability and the scaling policy set standards rivals have started to copy.</p></div>
+    <div class="c" style="border:2px solid var(--ink)"><h3>The open question</h3><p>Will the structure hold the first time it is truly tested?</p></div>
+  </div>
+</div></section>
+
+<style>
+.end{background:var(--ink);color:var(--bg)}
+.end .kick{color:var(--em)}.end .q{display:grid;gap:10px;counter-reset:q}
+.end .q p{font-size:clamp(17px,1.7vw,21px);padding-left:44px;position:relative}
+.end .q p::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--em);color:#04140d;display:grid;place-items:center;font-weight:800;font-size:15px}
+.end .src{color:inherit;opacity:.7}
+</style>
+<section class="s end" aria-label="Slide 25: discussion"><div class="in">
+  <p class="kick">Discuss</p>
+  <h2>Questions for class</h2>
+  <div class="q">
+    <p>If the trust tried to pause a launch Amazon depended on, what would actually happen?</p>
+    <p>Was holding back Claude in 2022 proof the mission works, or a costly mistake?</p>
+    <p>Who should pay for safety tools once open models catch up?</p>
+    <p>Does a ~50× revenue multiple make restraint more or less likely?</p>
+    <p>What evidence by 2026 would show the structure held?</p>
+  </div>
+</div></section>
+
+</main>
+
+<style>
+.bar{display:flex;align-items:center;gap:10px;padding:8px max(5vw,18px);border-top:1px solid var(--line);background:var(--bg)}
+.nb{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;min-width:44px;min-height:44px;font-weight:800;font-size:18px}
+.nb:disabled{opacity:.3;cursor:default}
+.prog{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--em);width:0;transition:width .3s}
+.cnt{font-size:14px;font-weight:600;white-space:nowrap;min-width:56px;text-align:center}
+.ov{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:4px;min-height:44px;padding:0 12px;font-weight:600;font-size:14px}
+.grid{position:fixed;inset:0;background:var(--bg);z-index:10;overflow:auto;padding:24px max(5vw,18px);display:none}
+.grid.open{display:block}
+.grid h2{font-size:26px;margin-bottom:16px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gl button{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:12px;min-height:64px;font-size:15px}
+.gl button b{display:block;font-size:12px;color:var(--emd)}
+</style>
+<nav class="bar" aria-label="Slide controls">
+  <button class="nb" id="prev" type="button" aria-label="Previous slide">←</button>
+  <div class="prog" aria-hidden="true"><i id="pr"></i></div>
+  <span class="cnt" id="cnt" aria-live="polite">1 / 25</span>
+  <button class="ov" id="ovb" type="button" aria-expanded="false">All slides</button>
+  <button class="nb" id="next" type="button" aria-label="Next slide">→</button>
+</nav>
+<div class="grid" id="grid" role="dialog" aria-label="All slides">
+  <h2>Jump to a slide</h2>
+  <div class="gl" id="gl"></div>
+  <p style="margin-top:16px"><button class="ov" id="close" type="button">Close</button></p>
+</div>
+
+<script>
+{
+const deck=document.getElementById('deck'),slides=[...deck.querySelectorAll('.s')],n=slides.length;
+const prev=document.getElementById('prev'),next=document.getElementById('next'),cnt=document.getElementById('cnt'),pr=document.getElementById('pr');
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(n-1,i));slides[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'})};
+const update=i=>{cur=i;cnt.textContent=`${i+1} / ${n}`;pr.style.width=((i+1)/n*100)+'%';prev.disabled=i===0;next.disabled=i===n-1;
+  try{history.replaceState(null,'','#slide-'+(i+1))}catch(e){}};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6)update(slides.indexOf(e.target))},{root:deck,threshold:[.6]});
+slides.forEach(s=>io.observe(s));
+prev.addEventListener('click',()=>go(cur-1));next.addEventListener('click',()=>go(cur+1));
+document.addEventListener('keydown',e=>{if(grid.classList.contains('open')){if(e.key==='Escape')closeGrid();return}
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home'){e.preventDefault();go(0)}else if(e.key==='End'){e.preventDefault();go(n-1)}});
+const grid=document.getElementById('grid'),gl=document.getElementById('gl'),ovb=document.getElementById('ovb');
+gl.innerHTML=slides.map((s,i)=>`<button type="button" data-i="${i}"><b>Slide ${i+1}</b>${s.querySelector('h1,h2').textContent}</button>`).join('');
+const closeGrid=()=>{grid.classList.remove('open');ovb.setAttribute('aria-expanded','false');ovb.focus()};
+ovb.addEventListener('click',()=>{grid.classList.add('open');ovb.setAttribute('aria-expanded','true');gl.querySelector('button').focus()});
+document.getElementById('close').addEventListener('click',closeGrid);
+gl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;closeGrid();go(+b.dataset.i)});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go-1)));
+const start=()=>{const m=/^#slide-(\d+)$/.exec(location.hash);if(m){const i=+m[1]-1;if(i>0&&i<n){slides[i].scrollIntoView({block:'nearest',inline:'start'});update(i);return}}update(0)};
+start();window.addEventListener('hashchange',start);
+}
+</script>
+</body>
+</html>
